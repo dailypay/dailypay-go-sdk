@@ -34,6 +34,11 @@ func (r *ReadJobGlobals) GetVersion() *int64 {
 type ReadJobRequest struct {
 	// Unique ID of the job
 	JobID string `pathParam:"style=simple,explode=false,name=job_id"`
+	// A comma-separated list of related resources to add to the response.
+	//
+	// The supported value is `earnings_balance_accounts`, which adds the earnings balance account of each job's person to `included`. A person with no earnings balance account is left out. Other values are ignored.
+	//
+	Include *string `queryParam:"style=form,explode=true,name=include"`
 }
 
 func (r *ReadJobRequest) GetJobID() string {
@@ -41,6 +46,13 @@ func (r *ReadJobRequest) GetJobID() string {
 		return ""
 	}
 	return r.JobID
+}
+
+func (r *ReadJobRequest) GetInclude() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Include
 }
 
 type ReadJobResponse struct {

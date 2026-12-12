@@ -4,7 +4,8 @@ package components
 
 // JobsData - Returns a list of job objects.
 type JobsData struct {
-	Data []JobResource `json:"data"`
+	Data     []JobResource     `json:"data"`
+	Included []AccountResource `json:"included,omitempty"`
 }
 
 func (j *JobsData) GetData() []JobResource {
@@ -12,4 +13,11 @@ func (j *JobsData) GetData() []JobResource {
 		return []JobResource{}
 	}
 	return j.Data
+}
+
+func (j *JobsData) GetIncluded() []AccountResource {
+	if j == nil {
+		return nil
+	}
+	return j.Included
 }
