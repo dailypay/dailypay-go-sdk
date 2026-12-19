@@ -34,6 +34,10 @@ func (l *ListOrganizationsGlobals) GetVersion() *int64 {
 type ListOrganizationsRequest struct {
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	FilterBy *string `queryParam:"style=form,explode=true,name=filter"`
+	// Limit the results to organizations whose name matches, ignoring case. Separate several values with commas to match any of them. A name that itself contains a comma can only be matched with %. A value ending with % matches names that start with the rest, one starting with % matches names that end with it, and one wrapped in % (such as %acme%) matches names that contain it. Send % URL-encoded as %25.
+	FilterName *string `queryParam:"style=form,explode=true,name=filter[name]"`
+	// Limit the results to organizations whose name contains text close to the value, ignoring case and punctuation. One edit (a character added, dropped or changed) is tolerated for every four letters or digits of the value. The value can be at most 100 characters long, spaces and punctuation included.
+	FilterNameFuzzy *string `queryParam:"style=form,explode=true,name=filter[name][fuzzy]"`
 }
 
 func (l *ListOrganizationsRequest) GetFilterBy() *string {
@@ -41,6 +45,20 @@ func (l *ListOrganizationsRequest) GetFilterBy() *string {
 		return nil
 	}
 	return l.FilterBy
+}
+
+func (l *ListOrganizationsRequest) GetFilterName() *string {
+	if l == nil {
+		return nil
+	}
+	return l.FilterName
+}
+
+func (l *ListOrganizationsRequest) GetFilterNameFuzzy() *string {
+	if l == nil {
+		return nil
+	}
+	return l.FilterNameFuzzy
 }
 
 type ListOrganizationsResponse struct {
