@@ -44,6 +44,11 @@ type ListJobsRequest struct {
 	FilterOrganizationID *string `queryParam:"style=form,explode=true,name=filter[organization.id]"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	FilterBy *string `queryParam:"style=form,explode=true,name=filter"`
+	// A comma-separated list of related resources to add to the response.
+	//
+	// The supported value is `earnings_balance_accounts`, which adds the earnings balance account of each job's person to `included`. A person with no earnings balance account is left out. Other values are ignored.
+	//
+	Include *string `queryParam:"style=form,explode=true,name=include"`
 }
 
 func (l *ListJobsRequest) GetFilterExternalIdentifiersPrimaryIdentifier() *string {
@@ -86,6 +91,13 @@ func (l *ListJobsRequest) GetFilterBy() *string {
 		return nil
 	}
 	return l.FilterBy
+}
+
+func (l *ListJobsRequest) GetInclude() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Include
 }
 
 type ListJobsResponse struct {
