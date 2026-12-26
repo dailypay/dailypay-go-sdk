@@ -76,12 +76,22 @@ func (e *ErrorUnauthorizedErrorMeta) GetTraceID() *string {
 type ErrorUnauthorizedErrorCode string
 
 const (
-	ErrorUnauthorizedErrorCodeInvalidToken ErrorUnauthorizedErrorCode = "INVALID_TOKEN"
-	ErrorUnauthorizedErrorCodeUnauthorized ErrorUnauthorizedErrorCode = "UNAUTHORIZED"
+	ErrorUnauthorizedErrorCodeInvalidToken            ErrorUnauthorizedErrorCode = "INVALID_TOKEN"
+	ErrorUnauthorizedErrorCodeUnauthorized            ErrorUnauthorizedErrorCode = "UNAUTHORIZED"
+	ErrorUnauthorizedErrorCodeUnauthorizedFilterQuery ErrorUnauthorizedErrorCode = "UNAUTHORIZED_FILTER_QUERY"
 )
 
 func (e ErrorUnauthorizedErrorCode) ToPointer() *ErrorUnauthorizedErrorCode {
 	return &e
+}
+
+// ErrorUnauthorizedErrorCodeValues returns every known ErrorUnauthorizedErrorCode value in schema order.
+func ErrorUnauthorizedErrorCodeValues() []ErrorUnauthorizedErrorCode {
+	return []ErrorUnauthorizedErrorCode{
+		ErrorUnauthorizedErrorCodeInvalidToken,
+		ErrorUnauthorizedErrorCodeUnauthorized,
+		ErrorUnauthorizedErrorCodeUnauthorizedFilterQuery,
+	}
 }
 func (e *ErrorUnauthorizedErrorCode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -92,6 +102,8 @@ func (e *ErrorUnauthorizedErrorCode) UnmarshalJSON(data []byte) error {
 	case "INVALID_TOKEN":
 		fallthrough
 	case "UNAUTHORIZED":
+		fallthrough
+	case "UNAUTHORIZED_FILTER_QUERY":
 		*e = ErrorUnauthorizedErrorCode(v)
 		return nil
 	default:

@@ -15,7 +15,8 @@ value := components.ErrorUnauthorizedErrorCodeInvalidToken
 
 ## Values
 
-| Name                                     | Value                                    |
-| ---------------------------------------- | ---------------------------------------- |
-| `ErrorUnauthorizedErrorCodeInvalidToken` | INVALID_TOKEN                            |
-| `ErrorUnauthorizedErrorCodeUnauthorized` | UNAUTHORIZED                             |
+| Name                                                | Value                                               |
+| --------------------------------------------------- | --------------------------------------------------- |
+| `ErrorUnauthorizedErrorCodeInvalidToken`            | INVALID_TOKEN                                       |
+| `ErrorUnauthorizedErrorCodeUnauthorized`            | UNAUTHORIZED                                        |
+| `ErrorUnauthorizedErrorCodeUnauthorizedFilterQuery` | UNAUTHORIZED_FILTER_QUERY                           |
