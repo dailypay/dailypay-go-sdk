@@ -49,6 +49,7 @@ func main() {
 
     res, err := s.Jobs.Read(ctx, operations.ReadJobRequest{
         JobID: "aa860051-c411-4709-9685-c1b716df611b",
+        Include: dailypay.Pointer("earnings_balance_accounts"),
     })
     if err != nil {
         log.Fatal(err)
@@ -246,6 +247,7 @@ func main() {
         FilterExternalIdentifiersGroup: dailypay.Pointer("12345"),
         FilterPersonID: dailypay.Pointer("aa860051-c411-4709-9685-c1b716df611b"),
         FilterOrganizationID: dailypay.Pointer("f0b30634-108c-439c-a8c1-c6a91197f022"),
+        Include: dailypay.Pointer("earnings_balance_accounts"),
     })
     if err != nil {
         log.Fatal(err)
