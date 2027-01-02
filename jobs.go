@@ -98,6 +98,10 @@ func (s *Jobs) Read(ctx context.Context, request operations.ReadJobRequest, opts
 
 	utils.PopulateHeaders(ctx, req, request, globals)
 
+	if err := utils.PopulateQueryParams(ctx, req, request, globals, nil); err != nil {
+		return nil, fmt.Errorf("error populating query params: %w", err)
+	}
+
 	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security, "OauthClientCredentialsToken", "OauthUserToken"); err != nil {
 		return nil, err
 	}

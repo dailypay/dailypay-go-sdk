@@ -5,7 +5,8 @@ package components
 // JobData - Returns the job object.
 type JobData struct {
 	// A job describes the financial relationship between a person and an organization.
-	Data JobResource `json:"data"`
+	Data     JobResource       `json:"data"`
+	Included []AccountResource `json:"included,omitempty"`
 }
 
 func (j *JobData) GetData() JobResource {
@@ -13,4 +14,11 @@ func (j *JobData) GetData() JobResource {
 		return JobResource{}
 	}
 	return j.Data
+}
+
+func (j *JobData) GetIncluded() []AccountResource {
+	if j == nil {
+		return nil
+	}
+	return j.Included
 }

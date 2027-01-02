@@ -114,7 +114,10 @@ func main() {
         }),
     )
 
-    res, err := s.Organizations.List(ctx, operations.ListOrganizationsRequest{})
+    res, err := s.Organizations.List(ctx, operations.ListOrganizationsRequest{
+        FilterName: dailypay.Pointer("DailyPay"),
+        FilterNameFuzzy: dailypay.Pointer("dailpay"),
+    })
     if err != nil {
         log.Fatal(err)
     }
